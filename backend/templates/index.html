@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervised ML Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">MACHINE LEARNING WORKBENCH</p>
+      <h1>Supervised ML Studio</h1>
+      <p>Upload a CSV, choose the target and configure preprocessing to train classification or regression models.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Upload CSV</h2>
+      <div class="upload-row">
+        <input type="file" id="csvFile" accept=".csv">
+        <button id="uploadBtn">Upload and preview</button>
+      </div>
+      <p id="uploadStatus" class="status"></p>
+      <div id="previewWrap" class="table-wrap"></div>
+    </section>
+
+    <section class="panel" id="configPanel" hidden>
+      <h2>2. Configure training</h2>
+      <div class="grid">
+        <label>Target column<select id="targetSelect"></select></label>
+        <label>Problem type
+          <select id="taskSelect">
+            <option value="auto">Automatic detection</option>
+            <option value="classification">Classification</option>
+            <option value="regression">Regression</option>
+          </select>
+        </label>
+        <label>Categorical encoding
+          <select id="catEncoding">
+            <option value="onehot">One-Hot Encoding</option>
+            <option value="ordinal">Ordinal Encoding (automatic category order)</option>
+          </select>
+        </label>
+        <label>Text vectorizer
+          <select id="textVectorizer">
+            <option value="tfidf">TfidfVectorizer</option>
+            <option value="count">CountVectorizer</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid">
+        <label>Text columns <select id="textColumns" multiple size="5"></select><small>Use Ctrl/Cmd to select multiple columns. Text columns are excluded from categorical encoding.</small></label>
+        <label>Ordinal columns <select id="ordinalColumns" multiple size="5"></select><small>Optional. For known order (e.g. Low, Medium, High), enter the order below.</small></label>
+      </div>
+      <label>Ordinal category order (JSON)
+        <textarea id="ordinalOrders" rows="3" placeholder='{"rating":["Low","Medium","High"]}'></textarea>
+      </label>
+      <p class="hint">LabelEncoder is applied to classification target labels. Numeric columns are imputed and scaled. Other categorical columns use the selected categorical encoding.</p>
+      <button id="trainBtn">Train and compare models</button>
+      <p id="trainStatus" class="status"></p>
+    </section>
+
+    <section class="panel" id="resultsPanel" hidden>
+      <h2>3. Model comparison</h2>
+      <div id="bestModel" class="best"></div>
+      <div class="table-wrap" id="resultsTable"></div>
+      <h3>Prediction</h3>
+      <p class="hint">Enter one JSON object containing every feature column. Example: {"age": 31, "city": "Delhi", "review": "good service"}</p>
+      <textarea id="predictionInput" rows="5" placeholder='{"feature_name": "value"}'></textarea>
+      <button id="predictBtn">Predict</button>
+      <pre id="predictionOutput"></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

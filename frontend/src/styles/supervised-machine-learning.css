@@ -1,0 +1,51 @@
+:root { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f4f6fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { width: min(1100px, 94%); margin: 40px auto 70px; }
+header {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+    margin-bottom: 28px;
+}
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0; }
+h2 { margin-top: 0; color:#3e4dc2;}
+.eyebrow { letter-spacing: .14em; font-size: .75rem; font-weight: 700; color: #5264a3; }
+
+header .eyebrow {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+header h1 {
+    flex-basis: 100%;
+    margin: 6px 0;
+    color:#3e4dc2;
+}
+header p:last-child {
+    flex-basis: 100%;
+    width: 100%;
+    color: #667085;
+    max-width: 760px;
+    margin: 0;
+}
+.panel { background: white; border: 1px solid #e4e8f0; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 8px 24px rgba(24,39,75,.04); }
+.upload-row, .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+label { display: flex; flex-direction: column; gap: 7px; font-weight: 600; margin: 12px 0; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cfd5e2; border-radius: 8px; background: white; color: #172033; font: inherit; }
+select[multiple] { min-height: 125px; }
+small, .hint { color: #667085; font-weight: 400; line-height: 1.5; }
+button { border: 0; background: #3448a5; color: white; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.status { color: #3448a5; }
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { border-bottom: 1px solid #e8ebf2; text-align: left; padding: 10px; white-space: nowrap; }
+th { background: #f7f8fc; }
+.best { background: #eef2ff; border-radius: 8px; padding: 13px; margin-bottom: 14px; font-weight: 700; }
+pre { background: #101828; color: #e6edf7; padding: 16px; border-radius: 8px; overflow: auto; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) { .grid, .upload-row { grid-template-columns: 1fr; } .panel { padding: 17px; } }

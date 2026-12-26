@@ -1,0 +1,73 @@
+{
+  "dataset_id": "57e544bb3cfe48d1b374bcff56166ae0",
+  "task": "classification",
+  "target": "churn",
+  "best_model": "Decision Tree",
+  "selection_metric": "test_f1_weighted",
+  "results": [
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.95,
+      "precision_weighted": 0.953125,
+      "recall_weighted": 0.95,
+      "f1_weighted": 0.9480286738351253,
+      "cv_score": 0.868148148148148
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.95,
+      "precision_weighted": 0.953125,
+      "recall_weighted": 0.95,
+      "f1_weighted": 0.9480286738351253,
+      "cv_score": 0.8697710622710624
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8,
+      "precision_weighted": 0.784313725490196,
+      "recall_weighted": 0.8,
+      "f1_weighted": 0.78125,
+      "cv_score": 0.710850827333586
+    },
+    {
+      "model": "SVM",
+      "accuracy": 0.75,
+      "precision_weighted": 0.5625,
+      "recall_weighted": 0.75,
+      "f1_weighted": 0.6428571428571428,
+      "cv_score": 0.7010467980295566
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.7,
+      "precision_weighted": 0.5526315789473684,
+      "recall_weighted": 0.7,
+      "f1_weighted": 0.6176470588235293,
+      "cv_score": 0.6695256340083926
+    }
+  ],
+  "errors": [],
+  "feature_columns": [
+    "customer_id",
+    "customer_age",
+    "tenure_months",
+    "monthly_spend",
+    "contract_type",
+    "internet_service",
+    "payment_method",
+    "region",
+    "auto_pay",
+    "customer_feedback",
+    "satisfaction_level"
+  ],
+  "encoding": {
+    "categorical": "onehot",
+    "text": "tfidf",
+    "text_columns": [
+      "customer_feedback"
+    ],
+    "ordinal_columns": [
+      "satisfaction_level"
+    ]
+  }
+}

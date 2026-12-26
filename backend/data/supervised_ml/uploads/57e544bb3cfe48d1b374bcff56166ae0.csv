@@ -1,0 +1,101 @@
+customer_id,customer_age,tenure_months,monthly_spend,contract_type,internet_service,payment_method,region,auto_pay,customer_feedback,satisfaction_level,churn
+CUST001,27,5,599,Two-Year,DSL,Cash,South,Yes,"Installation took too long, but the service is okay.",High,No
+CUST002,34,10,899,One-Year,None,Bank Transfer,East,Yes,The technician was polite and fixed the issue.,Low,Yes
+CUST003,41,15,1199,Monthly,Fiber,Credit Card,West,No,Support team solved my issue quickly.,Very High,No
+CUST004,48,20,549,Two-Year,DSL,UPI,North,Yes,I contacted support several times without a fix.,Medium,No
+CUST005,55,25,799,One-Year,None,Cash,South,Yes,I am unhappy with the response time from support.,Very Low,No
+CUST006,62,30,1099,Monthly,Fiber,Bank Transfer,East,No,Frequent disconnections and poor service.,High,No
+CUST007,23,35,499,Monthly,DSL,Credit Card,West,Yes,Excellent customer service and fast internet.,Low,No
+CUST008,30,40,699,Two-Year,None,UPI,North,Yes,Good value for money and consistent speed.,Very Low,No
+CUST009,37,45,999,One-Year,DSL,Cash,South,No,Good speed and a very reliable connection.,High,No
+CUST010,44,50,399,Monthly,None,Bank Transfer,East,Yes,The monthly bill is higher than expected.,Low,No
+CUST011,51,55,599,Two-Year,Fiber,Credit Card,West,Yes,The service has improved over the last few months.,Very High,Yes
+CUST012,58,60,899,One-Year,DSL,UPI,North,No,Billing is confusing but service is acceptable.,Medium,No
+CUST013,65,4,1199,Monthly,None,Cash,South,Yes,The connection works well for video calls.,Very Low,Yes
+CUST014,26,9,549,Monthly,Fiber,Bank Transfer,East,Yes,Cancellation process was frustrating.,High,No
+CUST015,33,14,799,Two-Year,DSL,Credit Card,West,No,The app is difficult to use and support is slow.,Low,Yes
+CUST016,40,19,1099,One-Year,None,UPI,North,Yes,The payment process is simple and convenient.,Very Low,No
+CUST017,47,24,499,Monthly,Fiber,Cash,South,Yes,The mobile app is clear and easy to navigate.,High,No
+CUST018,54,29,699,Two-Year,None,Bank Transfer,East,No,Payment was easy and the connection is stable.,Low,No
+CUST019,61,34,999,One-Year,Fiber,Credit Card,West,Yes,Network outages happen too often in my area.,Very High,No
+CUST020,22,39,399,Monthly,DSL,UPI,North,Yes,The internet is slow during evening hours.,Medium,No
+CUST021,29,44,599,Monthly,None,Cash,South,No,"Installation took too long, but the service is okay.",Very Low,No
+CUST022,36,49,899,Two-Year,Fiber,Bank Transfer,East,Yes,The technician was polite and fixed the issue.,High,Yes
+CUST023,43,54,1199,One-Year,DSL,Credit Card,West,Yes,Support team solved my issue quickly.,Low,No
+CUST024,50,59,549,Monthly,None,UPI,North,No,I contacted support several times without a fix.,Very Low,No
+CUST025,57,3,799,Two-Year,Fiber,Cash,South,Yes,I am unhappy with the response time from support.,High,No
+CUST026,64,8,1099,One-Year,DSL,Bank Transfer,East,Yes,Frequent disconnections and poor service.,Low,Yes
+CUST027,25,13,499,Monthly,Fiber,Credit Card,West,No,Excellent customer service and fast internet.,Very High,No
+CUST028,32,18,699,Monthly,DSL,UPI,North,Yes,Good value for money and consistent speed.,Medium,No
+CUST029,39,23,999,Two-Year,None,Cash,South,Yes,Good speed and a very reliable connection.,Very Low,No
+CUST030,46,28,399,One-Year,Fiber,Bank Transfer,East,No,The monthly bill is higher than expected.,High,No
+CUST031,53,33,599,Monthly,DSL,Credit Card,West,Yes,The service has improved over the last few months.,Low,No
+CUST032,60,38,899,Two-Year,None,UPI,North,Yes,Billing is confusing but service is acceptable.,Very Low,No
+CUST033,21,43,1199,One-Year,Fiber,Cash,South,No,The connection works well for video calls.,High,Yes
+CUST034,28,48,549,Monthly,DSL,Bank Transfer,East,Yes,Cancellation process was frustrating.,Low,No
+CUST035,35,53,799,Monthly,None,Credit Card,West,Yes,The app is difficult to use and support is slow.,Very High,No
+CUST036,42,58,1099,Two-Year,DSL,UPI,North,No,The payment process is simple and convenient.,Medium,No
+CUST037,49,2,499,One-Year,None,Cash,South,Yes,The mobile app is clear and easy to navigate.,Very Low,Yes
+CUST038,56,7,699,Monthly,Fiber,Bank Transfer,East,Yes,Payment was easy and the connection is stable.,High,No
+CUST039,63,12,999,Two-Year,DSL,Credit Card,West,No,Network outages happen too often in my area.,Low,Yes
+CUST040,24,17,399,One-Year,None,UPI,North,Yes,The internet is slow during evening hours.,Very Low,Yes
+CUST041,31,22,599,Monthly,Fiber,Cash,South,Yes,"Installation took too long, but the service is okay.",High,No
+CUST042,38,27,899,Monthly,DSL,Bank Transfer,East,No,The technician was polite and fixed the issue.,Low,No
+CUST043,45,32,1199,Two-Year,None,Credit Card,West,Yes,Support team solved my issue quickly.,Very High,No
+CUST044,52,37,549,One-Year,Fiber,UPI,North,Yes,I contacted support several times without a fix.,Medium,Yes
+CUST045,59,42,799,Monthly,None,Cash,South,No,I am unhappy with the response time from support.,Very Low,No
+CUST046,20,47,1099,Two-Year,Fiber,Bank Transfer,East,Yes,Frequent disconnections and poor service.,High,No
+CUST047,27,52,499,One-Year,DSL,Credit Card,West,Yes,Excellent customer service and fast internet.,Low,No
+CUST048,34,57,699,Monthly,None,UPI,North,No,Good value for money and consistent speed.,Very Low,No
+CUST049,41,1,999,Monthly,Fiber,Cash,South,Yes,Good speed and a very reliable connection.,High,No
+CUST050,48,6,399,Two-Year,DSL,Bank Transfer,East,Yes,The monthly bill is higher than expected.,Low,Yes
+CUST051,55,11,599,One-Year,None,Credit Card,West,No,The service has improved over the last few months.,Very High,No
+CUST052,62,16,899,Monthly,Fiber,UPI,North,Yes,Billing is confusing but service is acceptable.,Medium,No
+CUST053,23,21,1199,Two-Year,DSL,Cash,South,Yes,The connection works well for video calls.,Very Low,No
+CUST054,30,26,549,One-Year,Fiber,Bank Transfer,East,No,Cancellation process was frustrating.,High,No
+CUST055,37,31,799,Monthly,DSL,Credit Card,West,Yes,The app is difficult to use and support is slow.,Low,Yes
+CUST056,44,36,1099,Monthly,None,UPI,North,Yes,The payment process is simple and convenient.,Very Low,No
+CUST057,51,41,499,Two-Year,Fiber,Cash,South,No,The mobile app is clear and easy to navigate.,High,No
+CUST058,58,46,699,One-Year,DSL,Bank Transfer,East,Yes,Payment was easy and the connection is stable.,Low,No
+CUST059,65,51,999,Monthly,None,Credit Card,West,Yes,Network outages happen too often in my area.,Very High,No
+CUST060,26,56,399,Two-Year,Fiber,UPI,North,No,The internet is slow during evening hours.,Medium,No
+CUST061,33,0,599,One-Year,DSL,Cash,South,Yes,"Installation took too long, but the service is okay.",Very Low,Yes
+CUST062,40,5,899,Monthly,None,Bank Transfer,East,Yes,The technician was polite and fixed the issue.,High,No
+CUST063,47,10,1199,Monthly,DSL,Credit Card,West,No,Support team solved my issue quickly.,Low,Yes
+CUST064,54,15,549,Two-Year,None,UPI,North,Yes,I contacted support several times without a fix.,Very Low,Yes
+CUST065,61,20,799,One-Year,Fiber,Cash,South,Yes,I am unhappy with the response time from support.,High,No
+CUST066,22,25,1099,Monthly,DSL,Bank Transfer,East,No,Frequent disconnections and poor service.,Low,Yes
+CUST067,29,30,499,Two-Year,None,Credit Card,West,Yes,Excellent customer service and fast internet.,Very High,No
+CUST068,36,35,699,One-Year,Fiber,UPI,North,Yes,Good value for money and consistent speed.,Medium,No
+CUST069,43,40,999,Monthly,DSL,Cash,South,No,Good speed and a very reliable connection.,Very Low,No
+CUST070,50,45,399,Monthly,None,Bank Transfer,East,Yes,The monthly bill is higher than expected.,High,No
+CUST071,57,50,599,Two-Year,Fiber,Credit Card,West,Yes,The service has improved over the last few months.,Low,No
+CUST072,64,55,899,One-Year,None,UPI,North,No,Billing is confusing but service is acceptable.,Very Low,No
+CUST073,25,60,1199,Monthly,Fiber,Cash,South,Yes,The connection works well for video calls.,High,No
+CUST074,32,4,549,Two-Year,DSL,Bank Transfer,East,Yes,Cancellation process was frustrating.,Low,Yes
+CUST075,39,9,799,One-Year,None,Credit Card,West,No,The app is difficult to use and support is slow.,Very High,No
+CUST076,46,14,1099,Monthly,Fiber,UPI,North,Yes,The payment process is simple and convenient.,Medium,No
+CUST077,53,19,499,Monthly,DSL,Cash,South,Yes,The mobile app is clear and easy to navigate.,Very Low,Yes
+CUST078,60,24,699,Two-Year,None,Bank Transfer,East,No,Payment was easy and the connection is stable.,High,No
+CUST079,21,29,999,One-Year,Fiber,Credit Card,West,Yes,Network outages happen too often in my area.,Low,No
+CUST080,28,34,399,Monthly,DSL,UPI,North,Yes,The internet is slow during evening hours.,Very Low,No
+CUST081,35,39,599,Two-Year,Fiber,Cash,South,No,"Installation took too long, but the service is okay.",High,No
+CUST082,42,44,899,One-Year,DSL,Bank Transfer,East,Yes,The technician was polite and fixed the issue.,Low,No
+CUST083,49,49,1199,Monthly,None,Credit Card,West,Yes,Support team solved my issue quickly.,Very High,No
+CUST084,56,54,549,Monthly,Fiber,UPI,North,No,I contacted support several times without a fix.,Medium,No
+CUST085,63,59,799,Two-Year,DSL,Cash,South,Yes,I am unhappy with the response time from support.,Very Low,No
+CUST086,24,3,1099,One-Year,None,Bank Transfer,East,Yes,Frequent disconnections and poor service.,High,No
+CUST087,31,8,499,Monthly,Fiber,Credit Card,West,No,Excellent customer service and fast internet.,Low,Yes
+CUST088,38,13,699,Two-Year,DSL,UPI,North,Yes,Good value for money and consistent speed.,Very Low,Yes
+CUST089,45,18,999,One-Year,None,Cash,South,Yes,Good speed and a very reliable connection.,High,No
+CUST090,52,23,399,Monthly,DSL,Bank Transfer,East,No,The monthly bill is higher than expected.,Low,No
+CUST091,59,28,599,Monthly,None,Credit Card,West,Yes,The service has improved over the last few months.,Very High,No
+CUST092,20,33,899,Two-Year,Fiber,UPI,North,Yes,Billing is confusing but service is acceptable.,Medium,No
+CUST093,27,38,1199,One-Year,DSL,Cash,South,No,The connection works well for video calls.,Very Low,No
+CUST094,34,43,549,Monthly,None,Bank Transfer,East,Yes,Cancellation process was frustrating.,High,No
+CUST095,41,48,799,Two-Year,Fiber,Credit Card,West,Yes,The app is difficult to use and support is slow.,Low,No
+CUST096,48,53,1099,One-Year,DSL,UPI,North,No,The payment process is simple and convenient.,Very Low,No
+CUST097,55,58,499,Monthly,None,Cash,South,Yes,The mobile app is clear and easy to navigate.,High,No
+CUST098,62,2,699,Monthly,Fiber,Bank Transfer,East,Yes,Payment was easy and the connection is stable.,Low,Yes
+CUST099,23,7,999,Two-Year,None,Credit Card,West,No,Network outages happen too often in my area.,Very High,Yes
+CUST100,30,12,399,One-Year,Fiber,UPI,North,Yes,The internet is slow during evening hours.,Medium,No

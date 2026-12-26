@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Support Chatbot</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1f2430; display: flex; height: 100vh; }
+  aside { width: 300px; flex: none; overflow-y: auto; padding: 16px; background: #f3f4f7; }
+  main { flex: 1; display: flex; flex-direction: column; padding: 16px 24px; min-width: 0; min-height: 0; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  h3 { margin: 20px 0 8px; font-size: 1rem; }
+  label { display: block; margin-top: 10px; font-size: .85rem; }
+  input[type=range], input[type=file] { width: 100%; }
+  button { cursor: pointer; padding: 6px 12px; border: 1px solid #c9cdd6; border-radius: 8px; background: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .full { width: 100%; margin-top: 10px; }
+  .muted { color: #6b7280; font-size: .8rem; }
+  .source { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; overflow-wrap: anywhere; }
+  nav { display: flex; gap: 8px; margin: 12px 0; }
+  nav button.active { background: #1f2430; color: #fff; }
+  .tab { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  .tab.active { display: flex; }
+  #log { flex: 1; overflow-y: auto; }
+  .msg { max-width: 760px; margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: #f3f4f7; }
+  .msg.user { background: #dbeafe; margin-left: auto; width: fit-content; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .actions { margin-top: 8px; display: flex; gap: 8px; }
+  #chatForm { display: flex; gap: 8px; padding-top: 8px; }
+  #query { flex: 1; min-width: 0; padding: 10px; border: 1px solid #c9cdd6; border-radius: 8px; }
+  .scroll { overflow: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { border: 1px solid #e2e5ea; padding: 6px 8px; text-align: left; }
+  @media (max-width: 700px) {
+    body { flex-direction: column; height: auto; }
+    aside { width: 100%; }
+    main { height: 100vh; flex: none; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h2>🛠️ Admin Panel</h2>
+  <label>PDF / TXT / DOCX Upload करें
+    <input type="file" id="files" multiple accept=".pdf,.txt,.docx">
+  </label>
+  <label>Chunk size (words): <b></b><input type="range" id="chunk_words" min="50" max="300" step="10" value="120"></label>
+  <label>Chunk overlap (words): <b></b><input type="range" id="overlap" min="0" max="60" step="5" value="20"></label>
+  <button class="full" id="learn" disabled>📥 Documents से सीखें</button>
+  <div id="uploadStatus" class="muted"></div>
+
+  <h3>📚 Knowledge Base</h3>
+  <div id="sources"></div>
+
+  <h3>🧠 Q-Learning Settings</h3>
+  <label>Top-K candidates: <b></b><input type="range" id="top_k" min="2" max="10" step="1" value="5"></label>
+  <label>Minimum similarity: <b></b><input type="range" id="min_score" min="0" max="0.5" step="0.01" value="0.05"></label>
+  <label>Learning rate (α): <b></b><input type="range" id="alpha" min="0.05" max="1" step="0.05"></label>
+  <label>Exploration (ε): <b></b><input type="range" id="epsilon" min="0" max="0.5" step="0.05"></label>
+  <label>Q-value का वज़न: <b></b><input type="range" id="q_weight" min="0" max="1" step="0.05"></label>
+  <button class="full" id="reset">♻️ Q-Table Reset</button>
+</aside>
+
+<main>
+  <h1>💬 Customer Support Chatbot</h1>
+  <div class="muted">TF-IDF + Cosine Similarity से खोज · Q-Learning से Feedback के आधार पर बेहतर Answer · कोई LLM / API Key नहीं</div>
+  <nav>
+    <button class="active" data-tab="chatTab">💬 Chat</button>
+    <button data-tab="qTab">🧠 Q-Table</button>
+  </nav>
+
+  <section class="tab active" id="chatTab">
+    <div id="empty" class="muted" hidden>पहले Admin Panel में Documents Upload करें और 'Documents से सीखें' दबाएँ।</div>
+    <div id="log"></div>
+    <form id="chatForm">
+      <input id="query" placeholder="अपना सवाल लिखें..." maxlength="2000" autocomplete="off">
+      <button id="send">भेजें</button>
+    </form>
+  </section>
+
+  <section class="tab scroll" id="qTab"></section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// हमेशा textContent इस्तेमाल होता है, ताकि document का text HTML की तरह न चले
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+async function api(url, options = {}) {
+  if (options.json) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(options.json);
+  }
+  const res = await fetch(url, options);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request fail हुई (" + res.status + ")");
+  return data;
+}
+
+// ---------- Sliders ----------
+function showValue(input) { input.parentElement.querySelector("b").textContent = input.value; }
+document.querySelectorAll("input[type=range]").forEach(i => {
+  showValue(i);
+  i.addEventListener("input", () => showValue(i));
+});
+
+async function loadSettings() {
+  const s = await api("/api/settings");
+  for (const k in s) { $(k).value = s[k]; showValue($(k)); }
+}
+["alpha", "epsilon", "q_weight"].forEach(id => $(id).addEventListener("change", () =>
+  api("/api/settings", { method: "PUT", json: {
+    alpha: +$("alpha").value, epsilon: +$("epsilon").value, q_weight: +$("q_weight").value } })
+  .catch(e => alert(e.message))));
+
+// ---------- Knowledge Base ----------
+function renderSources(data) {
+  
+  const box = $("sources");
+  box.replaceChildren();
+  for (const [name, n] of Object.entries(data.sources)) {
+    const row = el("div", undefined, "source");
+    const del = el("button", "🗑️");
+    del.onclick = async () => {
+      try { renderSources(await api("/api/sources/" + encodeURIComponent(name), { method: "DELETE" })); }
+      catch (e) { alert(e.message); }
+    };
+    row.append(el("span", `${name} — ${n} chunks`), del);
+    box.append(row);
+  }
+  if (!box.children.length) box.append(el("div", "अभी कोई Document नहीं है।", "muted"));
+  $("empty").hidden = data.total_chunks > 0;
+}
+
+$("files").onchange = () => $("learn").disabled = !$("files").files.length;
+
+$("learn").onclick = async () => {
+  
+  const form = new FormData();
+  for (const f of $("files").files) form.append("files", f);
+  form.append("chunk_words", $("chunk_words").value);
+  form.append("overlap", $("overlap").value);
+  $("learn").disabled = true;
+  $("uploadStatus").textContent = "सीख रहा है...";
+  try {
+    const data = await api("/api/documents", { method: "POST", body: form });
+    $("uploadStatus").replaceChildren(...data.results.map(r =>
+      el("div", r.ok ? `✅ ${r.name}: ${r.chunks} chunks बने` : `❌ ${r.name}: ${r.error}`)));
+    renderSources(data);
+    $("files").value = "";
+  } catch (e) {
+    $("uploadStatus").textContent = "❌ " + e.message;
+    $("learn").disabled = false;
+  }
+};
+
+// ---------- Chat ----------
+function addMessage(role, text) {
+  const box = el("div", undefined, "msg " + role);
+  box.append(el("div", text, "text"));
+  $("log").append(box);
+  $("log").scrollTop = $("log").scrollHeight;
+  return box;
+}
+
+function addAnswer(a) {
+  const box = addMessage("assistant", a.content);
+  if (!a.message_id) return;
+  box.append(el("div",
+    `📄 ${a.source} · similarity ${a.similarity.toFixed(2)} · Q(${a.state}) = ${a.q_value.toFixed(2)} · mode: ${a.mode}`,
+    "muted"));
+  const actions = el("div", undefined, "actions");
+  for (const [icon, reward] of [["👍", 1], ["👎", -1]]) {
+    const btn = el("button", icon);
+    btn.onclick = async () => {
+      actions.querySelectorAll("button").forEach(b => b.disabled = true);
+      try {
+        const data = await api("/api/feedback", { method: "POST", json: { message_id: a.message_id, reward } });
+        actions.replaceWith(el("div", reward > 0 ? "✅ आपके Feedback के लिए धन्यवाद" : "❌ Feedback दर्ज हुआ", "muted"));
+        if (data.next) addAnswer(data.next);
+      } catch (e) {
+        actions.replaceWith(el("div", e.message, "muted"));
+      }
+    };
+    actions.append(btn);
+  }
+  box.append(actions);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+$("chatForm").onsubmit = async e => {
+  e.preventDefault();
+  const query = $("query").value.trim();
+  if (!query || $("send").disabled) return;
+  $("query").value = "";
+  $("send").disabled = true;
+  addMessage("user", query);
+  try {
+    addAnswer(await api("/api/chat", { method: "POST",
+      json: { query, top_k: +$("top_k").value, min_score: +$("min_score").value } }));
+  } catch (err) {
+    addMessage("assistant", "❌ " + err.message);
+  }
+  $("send").disabled = false;
+};
+
+// ---------- Q-Table ----------
+async function loadQTable() {
+  const rows = await api("/api/qtable");
+  if (!rows.length) {
+    $("qTab").replaceChildren(el("p", "अभी कोई Feedback नहीं मिला, इसलिए Q-Table खाली है।", "muted"));
+    return;
+  }
+  const table = el("table");
+  const head = table.insertRow();
+  ["State", "Chunk ID", "Source", "Preview", "Q-value", "Feedbacks"].forEach(h => head.append(el("th", h)));
+  for (const r of rows) {
+    const tr = table.insertRow();
+    [r.state, r.chunk_id, r.source, r.preview, r.q_value.toFixed(3), r.feedbacks]
+      .forEach(v => tr.append(el("td", v)));
+  }
+  $("qTab").replaceChildren(table);
+}
+
+document.querySelectorAll("nav button").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll("nav button, .tab").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  $(btn.dataset.tab).classList.add("active");
+  if (btn.dataset.tab === "qTab") loadQTable().catch(e => alert(e.message));
+});
+
+$("reset").onclick = async () => {
+  if (!confirm("पूरी Q-Table reset करें?")) return;
+  try {
+    await api("/api/qtable/reset", { method: "POST" });
+    await loadQTable();
+    alert("Q-Table reset हो गई।");
+  } catch (e) { alert(e.message); }
+};
+
+loadSettings().catch(e => console.error(e));
+api("/api/sources").then(renderSources).catch(e => console.error(e));
+</script>
+</body>
+</html>

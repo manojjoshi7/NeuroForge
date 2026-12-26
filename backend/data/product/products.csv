@@ -1,0 +1,101 @@
+product,category,discription,price,in_stock
+iPhone 15,Mobile,Apple smartphone with 128GB storage and OLED display,64999,True
+Samsung Galaxy S24,Mobile,Android smartphone with 8GB RAM and 256GB storage,72999,True
+OnePlus 12R,Mobile,5G smartphone with AMOLED display and fast charging,39999,True
+Google Pixel 8a,Mobile,Google smartphone with advanced camera features,52999,True
+Redmi Note 13,Mobile,Budget smartphone with 6GB RAM and 128GB storage,15999,True
+Realme Narzo 70,Mobile,5G smartphone with large battery and fast charging,14999,False
+Motorola Edge 50,Mobile,Slim smartphone with pOLED display and 5G support,27999,True
+Vivo V30,Mobile,Smartphone with portrait camera and AMOLED display,33999,True
+OPPO Reno 11,Mobile,Smartphone with portrait photography features,29999,False
+Nothing Phone 2a,Mobile,Android smartphone with Glyph interface,23999,True
+Dell Inspiron 15,Laptop,Laptop with Intel Core i5 processor and 16GB RAM,62999,True
+HP Pavilion 14,Laptop,Lightweight laptop with 14 inch display and SSD,58999,True
+Lenovo IdeaPad Slim 5,Laptop,Slim laptop with Ryzen 5 processor and 512GB SSD,54999,True
+Apple MacBook Air M2,Laptop,Laptop with Apple M2 chip and 8GB unified memory,89999,False
+ASUS VivoBook 15,Laptop,Everyday laptop with Intel Core i3 and Full HD display,42999,True
+Acer Aspire 7,Laptop,Performance laptop with Ryzen 5 and dedicated graphics,57999,True
+MSI Modern 14,Laptop,Portable laptop with Intel Core i5 processor,61999,False
+Lenovo ThinkPad E14,Laptop,Business laptop with 16GB RAM and security features,74999,True
+HP 15s,Laptop,Laptop for daily work with 512GB SSD storage,46999,True
+ASUS TUF Gaming F15,Laptop,Gaming laptop with dedicated graphics and 16GB RAM,82999,True
+iPad 10th Generation,Tablet,Tablet with 10.9 inch display and Wi-Fi connectivity,36999,True
+Samsung Galaxy Tab S9 FE,Tablet,Android tablet with S Pen support and 128GB storage,35999,True
+Lenovo Tab M11,Tablet,"Tablet for reading, learning and entertainment",17999,False
+Xiaomi Pad 6,Tablet,Tablet with high refresh rate display and quad speakers,26999,True
+Realme Pad 2,Tablet,Large screen tablet with 4G connectivity,19999,True
+OnePlus Pad Go,Tablet,Android tablet with 2.4K display and long battery life,21999,True
+Apple iPad Air,Tablet,Tablet powered by Apple silicon for creative work,59999,False
+Samsung Galaxy Tab A9,Tablet,Compact Android tablet for everyday entertainment,12999,True
+Nokia T21,Tablet,Android tablet with metal body and 2K display,15999,True
+Honor Pad X9,Tablet,Tablet with 11.5 inch display and multiple speakers,14999,False
+Sony WH-1000XM5,Headphones,Wireless noise cancelling headphones with long battery life,26999,True
+boAt Rockerz 550,Headphones,Wireless over-ear headphones with deep bass,1999,True
+JBL Tune 760NC,Headphones,Wireless headphones with active noise cancellation,5999,False
+Sennheiser HD 450BT,Headphones,Bluetooth headphones with noise cancellation,8999,True
+Skullcandy Hesh ANC,Headphones,Wireless headphones with active noise cancelling,10999,True
+Audio-Technica ATH-M20x,Headphones,Wired studio monitor headphones for audio work,4999,True
+JBL Live 660NC,Headphones,Over-ear wireless headphones with voice assistant support,9999,False
+boAt Nirvana 751,Headphones,Wireless headphones with adaptive noise cancellation,3999,True
+Sony MDR-ZX110,Headphones,Lightweight wired headphones for everyday listening,999,True
+Logitech Zone Vibe 100,Headphones,Wireless headset designed for calls and meetings,8995,False
+boAt Airdopes 141,Earbuds,True wireless earbuds with ENx technology and charging case,1299,True
+Apple AirPods Pro 2,Earbuds,Wireless earbuds with active noise cancellation,24900,True
+OnePlus Buds 3,Earbuds,Wireless earbuds with adaptive noise cancellation,5499,False
+Samsung Galaxy Buds FE,Earbuds,Bluetooth earbuds with active noise cancellation,7999,True
+Realme Buds Air 5,Earbuds,True wireless earbuds with  ANC and bass boost,3699,True
+Noise Buds VS104,Earbuds,Affordable wireless earbuds with touch controls,999,True
+JBL Wave Buds,Earbuds,Compact true wireless earbuds with JBL sound,2999,False
+Nothing Ear (a),Earbuds,Wireless earbuds with customisable sound profiles,7999,True
+OPPO Enco Air 3 Pro,Earbuds,Wireless earbuds with active noise cancellation,4999,True
+Sony WF-C700N,Earbuds,Compact noise cancelling true wireless earbuds,8990,False
+Samsung 43 inch Smart TV,Television,4K smart LED television with streaming apps,32999,True
+LG 55 inch UHD TV,Television,4K UHD smart television with webOS,48999,True
+Sony Bravia 50 inch,Television,4K Google TV with HDR picture quality,64999,False
+TCL  QLED 55 inch,Television,QLED smart TV with 4K resolution and Dolby Audio,45999,True
+Mi 32 inch Android TV,Television,HD ready smart television for small rooms,12999,True
+Hisense 43 inch A6K,Television,4K smart television with voice control,23999,True
+Acer 40 inch Smart TV,Television,Full HD smart LED television with built-in apps,16999,False
+OnePlus 55 inch Q1,Television,4K QLED television with smart connectivity,54999,True
+Panasonic 50 inch 4K TV,Television,4K LED television with built-in streaming features,37999,True
+Philips 43 inch LED TV,Television,Full HD LED television with multiple HDMI ports,21999,False
+Canon EOS 1500D,Camera,DSLR camera with 24.1MP sensor and kit lens,38999,True
+Nikon D7500,Camera,DSLR camera for photography with 20.9MP sensor,82999,False
+Sony Alpha A6400,Camera,Mirrorless camera with fast autofocus and 4K video,84990,True
+Fujifilm X-S10,Camera,Mirrorless camera with image stabilisation,99999,True
+GoPro HERO12 Black,Camera,Action camera with 5.3K video recording,39990,True
+DJI Osmo Pocket 3,Camera,Compact handheld camera with 4K video,51990,False
+Canon PowerShot SX70,Camera,Bridge camera with powerful optical zoom,54999,True
+Nikon Z50,Camera,Mirrorless camera with DX sensor and 4K video,76999,True
+Insta360 X3,Camera,360 degree action camera for immersive videos,34990,False
+Sony ZV-1,Camera,Compact camera designed for vlogging and content creation,59990,True
+Apple Watch SE,Smartwatch,Smartwatch with fitness tracking and notifications,24900,True
+Samsung Galaxy Watch 6,Smartwatch,Smartwatch with health tracking and AMOLED display,22999,True
+Noise ColorFit Pro 5,Smartwatch,Smartwatch with calling and fitness tracking,3999,False
+boAt Wave Sigma,Smartwatch,Budget smartwatch with large display and sports modes,1499,True
+Amazfit GTR 4,Smartwatch,Smartwatch with GPS and long battery life,11999,True
+Fire-Boltt Phoenix,Smartwatch,Smartwatch with Bluetooth calling and activity tracking,1999,True
+Garmin Forerunner 255,Smartwatch,GPS sports watch for running and training,27990,False
+Fitbit Versa 4,Smartwatch,Fitness smartwatch with sleep and activity tracking,15999,True
+Fossil Gen 6,Smartwatch,Wear OS smartwatch with classic round design,18995,True
+OnePlus Watch 2,Smartwatch,Wear OS smartwatch with dual-engine architecture,24999,False
+Logitech MX Master 3S,Accessories,Wireless ergonomic mouse with precision tracking,8995,True
+Logitech K380 Keyboard,Accessories,Compact Bluetooth keyboard for multiple devices,2995,True
+Dell 24 inch Monitor,Accessories,Full HD monitor for office and home computing,10999,False
+Samsung 1TB Portable SSD,Accessories,Portable solid state drive for fast file transfers,9999,True
+SanDisk 128GB Pen Drive,Accessories,USB flash drive for storing and transferring files,899,True
+TP-Link Archer C6 Router,Accessories,Dual-band Wi-Fi router for home networking,2499,True
+Anker 20W Charger,Accessories,USB-C fast charger for compatible smartphones,1299,False
+Portronics Power Bank 20000mAh,Accessories,Portable power bank with multiple charging ports,1999,True
+Amazon Basics Laptop Stand,Accessories,Adjustable laptop stand for desk ergonomics,1199,True
+Zebronics USB Webcam,Accessories,Full HD webcam for video calls and online meetings,1699,False
+Prestige Electric Kettle,Home Appliances,1.5 litre electric kettle for boiling water,1299,True
+Philips Air Fryer,Home Appliances,Air fryer for cooking with less oil,7999,True
+LG 7kg Washing Machine,Home Appliances,Fully automatic top load washing machine,18999,False
+Whirlpool 265L Refrigerator,Home Appliances,Double door refrigerator with frost-free cooling,27999,True
+Bajaj 750W Mixer Grinder,Home Appliances,Mixer grinder with three stainless steel jars,2999,True
+Dyson V8 Vacuum Cleaner,Home Appliances,Cordless vacuum cleaner for home cleaning,32900,False
+Havells Room Heater,Home Appliances,Compact room heater with adjustable thermostat,2199,True
+Kent RO Water Purifier,Home Appliances,RO water purifier with multi-stage filtration,12999,True
+Usha Ceiling Fan,Home Appliances,Energy efficient ceiling fan for home use,2499,True
+Voltas 1.5 Ton AC,Home Appliances,Split air conditioner with inverter technology,36999,False
