@@ -1,14 +1,14 @@
 # 🧠 NeuroForge
 
-**NeuroForge** is a modern, interactive Machine Learning platform built using **FastAPI**, **Scikit-Learn**, and **React.js**. It allows users to train, test, and visualize Supervised, Unsupervised, and Reinforcement Learning algorithms all in one place.
+**NeuroForge** is a modern, interactive Supervised Machine Learning platform built using **FastAPI**, **Scikit-Learn**, and **React.js**. It allows users to train, test, and visualize Classification and Regression models all in one place.
 
 ---
 
 ## ✨ Key Features
 
-*   **Supervised Learning:** Train and evaluate Classification and Regression models (e.g., Linear Regression, Random Forest, SVM).
-*   **Unsupervised Learning:** Discover hidden data patterns using Clustering and Dimensionality Reduction techniques (e.g., K-Means, PCA).
-*   **Reinforcement Learning:** Interactive environment to train and simulate agent-based learning models.
+*   **Supervised Learning (Classification & Regression):** Train, evaluate, and compare multiple machine learning algorithms:
+    *   *Classification:* Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, Support Vector Classifier (SVC).
+    *   *Regression:* Linear Regression, Ridge, Lasso, ElasticNet, Decision Tree, Random Forest, Gradient Boosting, Support Vector Regressor (SVR).
 *   **Real-Time Predictions:** High-speed API responses and live model inference powered by FastAPI.
 *   **Interactive UI:** A responsive React.js dashboard featuring dynamic charts and evaluation metrics for easy result analysis.
 
@@ -16,9 +16,9 @@
 
 ## 🛠️ Tech Stack
 
-*   **Frontend:** React.js,*
+*   **Frontend:** React.js
 *   **Backend:** FastAPI, Python, Uvicorn
-*   **Machine Learning:** Scikit-Learn, NumPy, Pandas, Gymnasium *(for RL)*
+*   **Machine Learning:** Scikit-Learn, NumPy, Pandas
 
 ---
 
@@ -28,8 +28,8 @@
 NeuroForge/
 ├── backend/                # FastAPI and ML models source code
 │   ├── app/
-│   │   ├── ml/         # Supervised, Unsupervised, and RL scripts
-│   │   |-- static
+│   │   ├── ml/             # Supervised ML scripts (Classification & Regression)
+│   │   ├── static/         # Static assets, saved models, or plots
 │   │   └── main.py         # FastAPI entry point
 │   └── requirements.txt    # Python dependencies
 ├── frontend/               # React.js application
@@ -70,4 +70,3 @@ npm install
 npm start
 ```
 The frontend application will open at `http://localhost:3000`.
-
